@@ -1,0 +1,51 @@
+import { AngularFireDatabase } from '@angular/fire/database';
+
+  constructor(private db: AngularFireDatabase) {}
+
+  client = {
+    name: '',
+    phone: '',
+    city: ''
+  };
+ngOnInit(): void {
+   this.getClients().subscribe(data => {
+    console.log("Databased changed : ",data);
+  });
+  }
+saveClient() {
+
+    this.addClient(this.client)
+      .then(() => {
+
+        console.log('Client Added');
+
+        this.client = {
+          name: '',
+          phone: '',
+          city: ''
+        };
+
+      })
+      .catch(error => {
+        console.log(error);
+      });
+
+  }
+
+ addClient(client: any) {
+
+    return this.db.list('clients').push({
+      name: client.name,
+      phone: client.phone,
+      city: client.city
+    });
+
+  }
+
+ 
+
+getClients() {
+
+  return this.db.list('clients').valueChanges();
+
+}

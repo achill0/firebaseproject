@@ -1,0 +1,150 @@
+<div class="client-form-container">
+
+  <div class="client-card">
+
+    <h2 class="title">
+      Add New Client
+    </h2>
+
+    <p class="subtitle">
+      Store your client information easily
+    </p>
+
+    <div class="input-group">
+
+      <label>Name</label>
+
+      <input
+        type="text"
+        placeholder="Enter client name"
+        [(ngModel)]="client.name"
+      >
+
+    </div>
+
+    <div class="input-group">
+
+      <label>Phone</label>
+
+      <input
+        type="text"
+        placeholder="Enter phone number"
+        [(ngModel)]="client.phone"
+      >
+
+    </div>
+
+    <div class="input-group">
+
+      <label>City</label>
+
+      <input
+        type="text"
+        placeholder="Enter city"
+        [(ngModel)]="client.city"
+      >
+
+    </div>
+
+    <button class="save-btn" (click)="saveClient()">
+      Save Client
+    </button>
+
+  </div>
+
+</div>
+
+<style>
+    .client-form-container{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#141e30,#243b55);
+    padding:20px;
+    box-sizing:border-box;
+}
+
+.client-card{
+    width:100%;
+    max-width:420px;
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.25);
+    animation:fadeIn 0.5s ease;
+}
+
+.title{
+    margin:0;
+    text-align:center;
+    font-size:32px;
+    font-weight:700;
+    color:#243b55;
+}
+
+.subtitle{
+    text-align:center;
+    color:#777;
+    margin-top:8px;
+    margin-bottom:30px;
+}
+
+.input-group{
+    display:flex;
+    flex-direction:column;
+    margin-bottom:20px;
+}
+
+.input-group label{
+    margin-bottom:8px;
+    font-weight:600;
+    color:#333;
+}
+
+.input-group input{
+    padding:14px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:#f1f4f9;
+    font-size:15px;
+    transition:0.3s;
+}
+
+.input-group input:focus{
+    background:white;
+    box-shadow:0 0 0 3px rgba(36,59,85,0.15);
+    border:1px solid #243b55;
+}
+
+.save-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,#243b55,#141e30);
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.save-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+</style>

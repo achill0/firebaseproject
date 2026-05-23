@@ -1,0 +1,10 @@
+import { FormsModule } from '@angular/forms'; // ← important
+import { AngularFireModule } from '@angular/fire';
+import { AngularFireDatabaseModule } from '@angular/fire/database';
+import { environment } from "src/environments/environment";
+
+
+
+AngularFireModule.initializeApp(environment.firebaseConfig),
+AngularFireDatabaseModule,
+FormsModule
